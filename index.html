@@ -1,0 +1,909 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরমান হোসাইন | ইসলামিক রিসার্চার ও আরবি ভাষা বিশেষজ্ঞ</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Hind Siliguri (Bengali), Inter (English), Amiri (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+            sans: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#08111b',
+              900: '#0b1724',
+              850: '#0f1e2e',
+              800: '#152638',
+              700: '#1e334a',
+              600: '#294360',
+            },
+            gold: {
+              300: '#edd08e',
+              400: '#e0b65c',
+              500: '#d4a84f',
+              600: '#b88d38',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle geometric dot pattern background matching ihsan-info aesthetic */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(212, 168, 79, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .light-dot-pattern {
+      background-image: radial-gradient(rgba(184, 141, 56, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1724;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23384e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a84f;
+    }
+    /* Print styles for CV */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area, #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-bengali antialiased transition-colors duration-300 bg-[#0b1724] text-slate-200 dark:bg-[#0b1724] dark:text-slate-200 bg-dot-pattern min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 px-4 py-2.5 rounded-xl bg-navy-800 border border-gold-500/50 text-gold-300 shadow-2xl text-sm font-medium transition-all duration-300">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message">কপি করা হয়েছে!</span>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-40 backdrop-blur-md bg-[#0b1724]/90 dark:bg-[#0b1724]/90 border-b border-[#1e334a] transition-colors duration-300">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      
+      <!-- Left: Monogram Emblem + Brand Name -->
+      <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <div class="relative w-11 h-11 rounded-full bg-navy-800 border border-gold-500/40 flex items-center justify-center shrink-0 shadow-inner group-hover:border-gold-400 transition">
+          <!-- Custom Arabic/Geometric Calligraphic Emblem SVG -->
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.6"/>
+            <path d="M18 7C15.5 11.5 14.5 16.5 16.5 22.5C17.2 24.5 18.5 26.5 20 28C18.2 24.5 17.8 20.5 18.8 16C19.5 12.8 19.2 9.5 18 7Z" fill="currentColor"/>
+            <circle cx="18" cy="6" r="1.5" fill="#e0b65c"/>
+            <path d="M12 22C14.5 25.5 21.5 25.5 24 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-gold-500 ring-2 ring-[#0b1724]"></span>
+        </div>
+
+        <div class="leading-tight truncate">
+          <div class="font-bold text-base sm:text-lg text-white dark:text-white tracking-tight truncate" data-bn="হোসাইন আরমান" data-en="Hossain Arman">হোসাইন আরমান</div>
+          <div class="text-xs sm:text-[13px] text-gold-400 font-medium truncate" data-bn="ইসলামিক স্টাডিজ ও আরবি" data-en="Islamic Studies & Arabic">ইসলামিক স্টাডিজ ও আরবি</div>
+        </div>
+      </a>
+
+      <!-- Right: Search, Language Toggle, Theme Toggle, Verification Shield -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Search Button -->
+        <button onclick="openSearchModal()" aria-label="Search" title="অনুসন্ধান / Search" class="p-2.5 rounded-xl text-gold-400 hover:bg-navy-800/80 border border-transparent hover:border-navy-700 transition">
+          <i data-lucide="search" class="w-4 h-4 sm:w-[18px] sm:h-[18px]"></i>
+        </button>
+
+        <!-- Language Switcher Pill -->
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-navy-800/70 hover:bg-navy-800 border border-navy-700 text-slate-100 text-xs sm:text-sm font-medium transition">
+          <i data-lucide="globe" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400"></i>
+          <span id="lang-label">বাংলা</span>
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme" title="থিম পরিবর্তন" class="p-2.5 rounded-xl text-gold-400 hover:bg-navy-800/80 border border-transparent hover:border-navy-700 transition">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4 sm:w-[18px] sm:h-[18px]"></i>
+        </button>
+
+        <!-- Verification Badge Button -->
+        <button onclick="openVerifyModal()" aria-label="Verified Profile" title="ভেরিফায়েড প্রোফাইল" class="p-2.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-navy-700 text-gold-400 transition">
+          <i data-lucide="shield-check" class="w-4 h-4 sm:w-[18px] sm:h-[18px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 pb-16 sm:pt-10">
+
+    <!-- HERO SECTION (Matching the reference screenshot layout) -->
+    <section class="space-y-6">
+      
+      <!-- 1. Role Pill Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-800/75 border border-gold-500/45 shadow-sm">
+        <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100" data-bn="ইসলামিক রিসার্চার • শিক্ষক • অনুবাদক" data-en="Islamic Researcher • Educator • Translator">
+          ইসলামিক রিসার্চার • শিক্ষক • অনুবাদক
+        </span>
+        <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      </div>
+
+      <!-- 2. Main Hero Heading -->
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight" data-bn="আরমান হোসাইন" data-en="Arman Hossain">
+          আরমান হোসাইন
+        </h1>
+
+        <!-- 3. Tagline with Gold Left Vertical Line -->
+        <div class="border-l-[3px] border-gold-500 pl-3.5 py-0.5">
+          <p class="text-lg sm:text-xl font-semibold text-gold-400 leading-snug" data-bn="ইসলামিক রিসার্চার এবং আরবি ভাষা ও সাহিত্য চর্চায় নিবেদিত" data-en="Islamic Researcher dedicated to Islamic Studies, Arabic Language, and Teaching">
+            ইসলামিক রিসার্চার এবং আরবি ভাষা ও সাহিত্য চর্চায় নিবেদিত
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Bio Paragraph -->
+      <p class="text-[15px] sm:text-base text-slate-300 leading-relaxed" data-bn="চট্টগ্রাম বিশ্ববিদ্যালয়ের ইসলামিক স্টাডিজ বিভাগ থেকে স্নাতকোত্তর এবং ইসলামী আরবি বিশ্ববিদ্যালয় থেকে কামিল (হাদিস) ডিগ্রিধারী। ইসলামিক গবেষণা, ধ্রুপদী আরবি ব্যাকরণ (নাহু-সরফ), শিক্ষাদান এবং একাডেমিক লেখালেখিতে নিবেদিত।" data-en="Postgraduate in Islamic Studies from the University of Chittagong and Kamil (Al-Hadith) from Islamic Arabic University. Dedicated to Islamic research, classical Arabic grammar (Nahw & Sarf), teaching, and academic writing.">
+        চট্টগ্রাম বিশ্ববিদ্যালয়ের ইসলামিক স্টাডিজ বিভাগ থেকে স্নাতকোত্তর এবং ইসলামী আরবি বিশ্ববিদ্যালয় থেকে কামিল (হাদিস) ডিগ্রিধারী। ইসলামিক গবেষণা, ধ্রুপদী আরবি ব্যাকরণ (নাহু-সরফ), শিক্ষাদান এবং একাডেমিক লেখালেখিতে নিবেদিত।
+      </p>
+
+      <!-- 5. Info Cards Grid (2 Columns Top + 1 Full Width Bottom) -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <!-- Card 1: Highest Degree -->
+        <div class="info-card p-3.5 sm:p-4 rounded-2xl bg-navy-800/80 border border-navy-700/80 hover:border-gold-500/40 transition">
+          <div class="flex items-center gap-1.5 text-gold-400 text-xs sm:text-sm font-medium mb-1">
+            <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
+            <span data-bn="সর্বোচ্চ ডিগ্রি" data-en="Highest Degree">সর্বোচ্চ ডিগ্রি</span>
+          </div>
+          <div class="text-white font-semibold text-sm sm:text-base leading-snug" data-bn="এম.এ. (ইসলামিক স্টাডিজ) ও কামিল" data-en="M.A. (Islamic Studies) & Kamil">
+            এম.এ. (ইসলামিক স্টাডিজ) ও কামিল
+          </div>
+        </div>
+
+        <!-- Card 2: Language Proficiency -->
+        <div class="info-card p-3.5 sm:p-4 rounded-2xl bg-navy-800/80 border border-navy-700/80 hover:border-gold-500/40 transition">
+          <div class="flex items-center gap-1.5 text-gold-400 text-xs sm:text-sm font-medium mb-1">
+            <i data-lucide="languages" class="w-4 h-4 shrink-0"></i>
+            <span data-bn="ভাষা দক্ষতা" data-en="Languages">ভাষা দক্ষতা</span>
+          </div>
+          <div class="text-white font-semibold text-sm sm:text-base leading-snug">
+            বাংলা • <span class="font-arabic text-base sm:text-lg">العربية</span> • English
+          </div>
+        </div>
+
+        <!-- Card 3: Location (Full width) -->
+        <div class="info-card col-span-2 p-3.5 sm:p-4 rounded-2xl bg-navy-800/80 border border-navy-700/80 hover:border-gold-500/40 transition">
+          <div class="flex items-center gap-1.5 text-gold-400 text-xs sm:text-sm font-medium mb-1">
+            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+            <span data-bn="অবস্থান" data-en="Location">অবস্থান</span>
+          </div>
+          <div class="text-white font-semibold text-sm sm:text-base" data-bn="বনশ্রী, রামপুরা, ঢাকা, বাংলাদেশ" data-en="Banasree, Rampura, Dhaka, Bangladesh">
+            বনশ্রী, রামপুরা, ঢাকা, বাংলাদেশ
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Primary Action Buttons Row -->
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <!-- Button 1: About Me (Solid Warm Gold) -->
+        <a href="#about" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/15 transition active:scale-[0.98]">
+          <span data-bn="আমার সম্পর্কে" data-en="About Me">আমার সম্পর্কে</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+
+        <!-- Button 2: Contact / Email Link (Dark Outlined) -->
+        <button onclick="openContactModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-800/70 hover:bg-navy-800 border border-navy-600 hover:border-gold-500/50 text-white font-semibold text-sm sm:text-base transition active:scale-[0.98]">
+          <i data-lucide="mail" class="w-4 h-4 text-gold-400"></i>
+          <span data-bn="যোগাযোগ করুন" data-en="Contact Me">যোগাযোগ করুন</span>
+        </button>
+      </div>
+
+      <!-- 7. Secondary Action Links: View CV + Direct Email Link -->
+      <div class="flex flex-wrap items-center gap-5 pt-0.5">
+        <button onclick="openCvModal()" class="inline-flex items-center gap-2 text-slate-200 hover:text-gold-400 font-medium text-sm sm:text-base transition group">
+          <i data-lucide="file-text" class="w-4 h-4 text-gold-400 group-hover:scale-110 transition"></i>
+          <span class="underline decoration-navy-600 group-hover:decoration-gold-400 underline-offset-4" data-bn="সিভি দেখুন" data-en="View CV">সিভি দেখুন</span>
+        </button>
+
+        <a id="hero-direct-mailto" href="mailto:arman.hossain@example.com" class="inline-flex items-center gap-2 text-slate-300 hover:text-gold-400 font-medium text-sm sm:text-base transition group">
+          <i data-lucide="send" class="w-4 h-4 text-gold-400 group-hover:translate-x-0.5 transition"></i>
+          <span id="hero-email-text" class="underline decoration-navy-600 group-hover:decoration-gold-400 underline-offset-4">arman.hossain@example.com</span>
+        </a>
+      </div>
+
+      <!-- 8. Profile Photo Frame Card (Matches bottom of screenshot with Change Photo button) -->
+      <div class="pt-3">
+        <div class="relative rounded-3xl p-3 bg-navy-800/70 border border-navy-700/90 shadow-xl overflow-hidden">
+          <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#f3efe6] via-[#e8e0cf] to-[#dcd0b8] flex items-center justify-center">
+            
+            <!-- Default Elegant Islamic Dome & Geometric Illustration (Shown if no photo uploaded) -->
+            <div id="default-photo-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+              <!-- Subtle Islamic Arch SVG -->
+              <svg class="w-48 h-48 sm:w-64 sm:h-64 text-navy-900/15" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 15C100 15 155 55 155 115V185H45V115C45 55 100 15 100 15Z" fill="currentColor"/>
+                <path d="M100 32C100 32 142 64 142 115V175H58V115C58 64 100 32 100 32Z" stroke="#b88d38" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-navy-900 border-2 border-gold-500 flex items-center justify-center shadow-lg mb-3">
+                  <span class="font-arabic text-3xl sm:text-4xl text-gold-400 font-bold">أرمان</span>
+                </div>
+                <p class="text-navy-900 font-bold text-base sm:text-lg" data-bn="আরমান হোসাইন" data-en="Arman Hossain">আরমান হোসাইন</p>
+                <p class="text-navy-800/80 text-xs sm:text-sm font-medium" data-bn="ইসলামিক রিসার্চার • ঢাকা, বাংলাদেশ" data-en="Islamic Researcher • Dhaka, Bangladesh">ইসলামিক রিসার্চার • ঢাকা, বাংলাদেশ</p>
+              </div>
+            </div>
+
+            <!-- Uploaded User Image -->
+            <img id="uploaded-profile-img" src="" alt="Arman Hossain" class="hidden w-full h-full object-cover object-center" />
+
+            <!-- Floating Pill Button: Change Photo (Matches screenshot top-right overlay) -->
+            <label for="photo-upload-input" class="cursor-pointer absolute top-3.5 right-3.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-900/85 hover:bg-navy-900 backdrop-blur-md border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-medium shadow-lg transition">
+              <i data-lucide="camera" class="w-4 h-4 text-gold-400"></i>
+              <span data-bn="ছবি পরিবর্তন" data-en="Change Photo">ছবি পরিবর্তন</span>
+            </label>
+            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="my-12 border-t border-navy-800"></div>
+
+    <!-- SECTION: ABOUT & RESEARCH FOCUS -->
+    <section id="about" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-1 rounded-full bg-gold-500"></span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-bn="আমার সম্পর্কে ও গবেষণার ক্ষেত্র" data-en="About Me & Research Focus">
+          আমার সম্পর্কে ও গবেষণার ক্ষেত্র
+        </h2>
+      </div>
+
+      <div class="info-card p-5 sm:p-6 rounded-2xl bg-navy-800/75 border border-navy-700/80 space-y-4">
+        <p class="text-slate-300 text-[15px] sm:text-base leading-relaxed" data-bn="আমি আরমান হোসাইন, একজন নিবেদিতপ্রাণ ইসলামিক রিসার্চার ও শিক্ষক। বিশ্ববিদ্যালয় পর্যায়ে ইসলামিক স্টাডিজ এবং মাদরাসা শিক্ষাব্যবস্থায় উচ্চতর হাদিস শাস্ত্রে (কামিল) অধ্যয়নের ফলে আমার মধ্যে ধ্রুপদী ইসলামী জ্ঞান ও আধুনিক গবেষণা পদ্ধতির এক চমৎকার সমন্বয় গড়ে উঠেছে।" data-en="I am Arman Hossain, a dedicated Islamic Researcher and Educator. My academic background in both University-level Islamic Studies and classical Madrasah Hadith studies (Kamil) bridges traditional Islamic scholarship with contemporary academic research methodologies.">
+          আমি আরমান হোসাইন, একজন নিবেদিতপ্রাণ ইসলামিক রিসার্চার ও শিক্ষক। বিশ্ববিদ্যালয় পর্যায়ে ইসলামিক স্টাডিজ এবং মাদরাসা শিক্ষাব্যবস্থায় উচ্চতর হাদিস শাস্ত্রে (কামিল) অধ্যয়নের ফলে আমার মধ্যে ধ্রুপদী ইসলামী জ্ঞান ও আধুনিক গবেষণা পদ্ধতির এক চমৎকার সমন্বয় গড়ে উঠেছে।
+        </p>
+
+        <!-- Research & Expertise Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          <div class="p-4 rounded-xl bg-navy-900/70 border border-navy-700/70 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-gold-500/15 text-gold-400 shrink-0 mt-0.5">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base" data-bn="ইসলামিক ও হাদিস গবেষণা" data-en="Islamic & Hadith Research">ইসলামিক ও হাদিস গবেষণা</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-bn="উলূমুল হাদিস, ফিকহ ও সমসাময়িক ইসলামী চিন্তাধারা নিয়ে গভীর অধ্যয়ন ও প্রবন্ধ রচনা।" data-en="In-depth study and academic writing on Ulum al-Hadith, Fiqh, and contemporary Islamic thought.">উলূমুল হাদিস, ফিকহ ও সমসাময়িক ইসলামী চিন্তাধারা নিয়ে গভীর অধ্যয়ন ও প্রবন্ধ রচনা।</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-navy-900/70 border border-navy-700/70 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-gold-500/15 text-gold-400 shrink-0 mt-0.5">
+              <i data-lucide="scroll-text" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base" data-bn="আরবি ভাষা ও ব্যাকরণ (নাহু-সরফ)" data-en="Arabic Language & Grammar">আরবি ভাষা ও ব্যাকরণ (নাহু-সরফ)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-bn="ধ্রুপদী আরবি পাঠ্য বিশ্লেষণ, ই'রাব, তারকীব এবং আরবি থেকে বাংলা অনুবাদ।" data-en="Classical Arabic text analysis, I'rab, Tarkib, and Arabic-to-Bengali translation.">ধ্রুপদী আরবি পাঠ্য বিশ্লেষণ, ই'রাব, তারকীব এবং আরবি থেকে বাংলা অনুবাদ।</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-navy-900/70 border border-navy-700/70 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-gold-500/15 text-gold-400 shrink-0 mt-0.5">
+              <i data-lucide="presentation" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base" data-bn="শিক্ষাদান ও কারিকুলাম উন্নয়ন" data-en="Teaching & Curriculum">শিক্ষাদান ও কারিকুলাম উন্নয়ন</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-bn="সহজ ও আধুনিক পদ্ধতিতে আরবি ভাষা এবং ইসলামিক স্টাডিজ পাঠদান ও মেন্টরশিপ।" data-en="Teaching Arabic language and Islamic Studies through accessible, structured pedagogy.">সহজ ও আধুনিক পদ্ধতিতে আরবি ভাষা এবং ইসলামিক স্টাডিজ পাঠদান ও মেন্টরশিপ।</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-navy-900/70 border border-navy-700/70 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-gold-500/15 text-gold-400 shrink-0 mt-0.5">
+              <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base" data-bn="সৃজনশীল ও গবেষণাধর্মী লেখালেখি" data-en="Academic & Creative Writing">সৃজনশীল ও গবেষণাধর্মী লেখালেখি</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" data-bn="ইসলামী ইতিহাস, নৈতিকতা ও সমাজ সংস্কারমূলক প্রবন্ধ ও নিবন্ধ প্রণয়ন।" data-en="Authoring articles and essays on Islamic history, ethics, and social reform.">ইসলামী ইতিহাস, নৈতিকতা ও সমাজ সংস্কারমূলক প্রবন্ধ ও নিবন্ধ প্রণয়ন।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="my-12 border-t border-navy-800"></div>
+
+    <!-- SECTION: ACADEMIC QUALIFICATIONS -->
+    <section id="education" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-1 rounded-full bg-gold-500"></span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white" data-bn="শিক্ষাগত যোগ্যতা" data-en="Academic Qualifications">
+            শিক্ষাগত যোগ্যতা
+          </h2>
+        </div>
+        <button onclick="openCvModal()" class="text-xs sm:text-sm text-gold-400 hover:underline font-medium" data-bn="পূর্ণাঙ্গ সিভি →" data-en="Full CV →">
+          পূর্ণাঙ্গ সিভি →
+        </button>
+      </div>
+
+      <div class="space-y-3.5">
+        <!-- Degree 1: M.A. -->
+        <div class="info-card p-4 sm:p-5 rounded-2xl bg-navy-800/75 border border-navy-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-gold-400">
+              <span>২০২১</span> • <span>CGPA: 3.57 / 4.00</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-bn="মাস্টার অব আর্টস (এম.এ.) — ইসলামিক স্টাডিজ" data-en="Master of Arts (M.A.) in Islamic Studies">
+              মাস্টার অব আর্টস (এম.এ.) — ইসলামিক স্টাডিজ
+            </h3>
+            <p class="text-sm text-slate-300" data-bn="চট্টগ্রাম বিশ্ববিদ্যালয় (University of Chittagong)" data-en="University of Chittagong">
+              চট্টগ্রাম বিশ্ববিদ্যালয় (University of Chittagong)
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30" data-bn="স্নাতকোত্তর" data-en="Postgraduate">
+            স্নাতকোত্তর
+          </span>
+        </div>
+
+        <!-- Degree 2: Kamil -->
+        <div class="info-card p-4 sm:p-5 rounded-2xl bg-navy-800/75 border border-navy-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-gold-400">
+              <span>২০২১</span> • <span>GPA: 4.25 / 5.00</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-bn="কামিল (আল-হাদিস)" data-en="Kamil (Master's Equivalent) in Al-Hadith">
+              কামিল (আল-হাদিস)
+            </h3>
+            <p class="text-sm text-slate-300" data-bn="ইসলামী আরবি বিশ্ববিদ্যালয় (Islamic Arabic University)" data-en="Islamic Arabic University">
+              ইসলামী আরবি বিশ্ববিদ্যালয় (Islamic Arabic University)
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30" data-bn="হাদিস শাস্ত্র" data-en="Hadith Studies">
+            হাদিস শাস্ত্র
+          </span>
+        </div>
+
+        <!-- Degree 3: B.A. Honours -->
+        <div class="info-card p-4 sm:p-5 rounded-2xl bg-navy-800/75 border border-navy-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-gold-400">
+              <span>২০২০</span> • <span>CGPA: 3.38 / 4.00</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-bn="ব্যাচেলর অব আর্টস (বি.এ. অনার্স) — ইসলামিক স্টাডিজ" data-en="Bachelor of Arts (B.A. Honours) in Islamic Studies">
+              ব্যাচেলর অব আর্টস (বি.এ. অনার্স) — ইসলামিক স্টাডিজ
+            </h3>
+            <p class="text-sm text-slate-300" data-bn="চট্টগ্রাম বিশ্ববিদ্যালয় (University of Chittagong)" data-en="University of Chittagong">
+              চট্টগ্রাম বিশ্ববিদ্যালয় (University of Chittagong)
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-navy-900 text-slate-300 border border-navy-700" data-bn="স্নাতক" data-en="Honours">
+            স্নাতক
+          </span>
+        </div>
+
+        <!-- Degree 4: Certificate in Arabic Language -->
+        <div class="info-card p-4 sm:p-5 rounded-2xl bg-navy-800/75 border border-navy-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-gold-400">
+              <span>২০১৯</span> • <span data-bn="প্রথম শ্রেণি (First Class)" data-en="First Class">প্রথম শ্রেণি (First Class)</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-bn="সার্টিফিকেট কোর্স ইন আরবি ল্যাঙ্গুয়েজ" data-en="Certificate Course in Arabic Language">
+              সার্টিফিকেট কোর্স ইন আরবি ল্যাঙ্গুয়েজ
+            </h3>
+            <p class="text-sm text-slate-300" data-bn="আধুনিক ভাষা ইনস্টিটিউট, চট্টগ্রাম বিশ্ববিদ্যালয়" data-en="Institute of Modern Languages, University of Chittagong">
+              আধুনিক ভাষা ইনস্টিটিউট, চট্টগ্রাম বিশ্ববিদ্যালয়
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-navy-900 text-slate-300 border border-navy-700" data-bn="ভাষা দক্ষতা" data-en="Language">
+            ভাষা দক্ষতা
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="my-12 border-t border-navy-800"></div>
+
+    <!-- SECTION: CONTACT & DIRECT EMAIL LINK -->
+    <section id="contact" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-1 rounded-full bg-gold-500"></span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-bn="যোগাযোগ ও ইমেইল" data-en="Contact & Email">
+          যোগাযোগ ও ইমেইল
+        </h2>
+      </div>
+
+      <div class="info-card p-5 sm:p-6 rounded-2xl bg-navy-800/80 border border-gold-500/30 space-y-5">
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-bn="গবেষণা, শিক্ষাদান, অনুবাদ কিংবা যেকোনো একাডেমিক পরামর্শের জন্য সরাসরি ইমেইলে যোগাযোগ করতে পারেন।" data-en="Feel free to reach out directly via email for Islamic research collaborations, teaching, translation, or academic inquiries.">
+          গবেষণা, শিক্ষাদান, অনুবাদ কিংবা যেকোনো একাডেমিক পরামর্শের জন্য সরাসরি ইমেইলে যোগাযোগ করতে পারেন।
+        </p>
+
+        <!-- Direct Email Box with Copy & Edit -->
+        <div class="p-4 rounded-xl bg-navy-900/90 border border-navy-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs text-slate-400" data-bn="সরাসরি ইমেইল ঠিকানা" data-en="Direct Email Address">সরাসরি ইমেইল ঠিকানা</div>
+              <a id="section-mailto-link" href="mailto:arman.hossain@example.com" class="text-gold-400 hover:text-gold-300 font-semibold text-sm sm:text-base truncate block underline underline-offset-4">
+                arman.hossain@example.com
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="send-email-cta" href="mailto:arman.hossain@example.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span data-bn="ইমেইল পাঠান" data-en="Send Email">ইমেইল পাঠান</span>
+            </a>
+            <button onclick="copyEmailAddress()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-slate-200 text-xs sm:text-sm font-medium transition" title="ইমেইল কপি করুন">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span data-bn="কপি" data-en="Copy">কপি</span>
+            </button>
+            <button onclick="openContactModal()" class="p-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-gold-400 transition" title="ইমেইল পরিবর্তন করুন">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-navy-800/90 py-6 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p data-bn="© ২০২৬ আরমান হোসাইন — সর্বস্বত্ব সংরক্ষিত" data-en="© 2026 Arman Hossain — All Rights Reserved">
+        © ২০২৬ আরমান হোসাইন — সর্বস্বত্ব সংরক্ষিত
+      </p>
+      <p class="text-gold-400/80 font-medium" data-bn="ইসলামিক রিসার্চার • ঢাকা, বাংলাদেশ" data-en="Islamic Researcher • Dhaka, Bangladesh">
+        ইসলামিক রিসার্চার • ঢাকা, বাংলাদেশ
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. CONTACT & EMAIL SETTINGS MODAL -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-navy-850 border border-navy-700 p-5 sm:p-6 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-gold-400 font-bold text-lg">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          <span data-bn="যোগাযোগ ও ইমেইল" data-en="Contact & Email">যোগাযোগ ও ইমেইল</span>
+        </div>
+        <button onclick="closeModal('contact-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-navy-700 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Editable Email Address so user can set their real email -->
+      <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-700 space-y-2">
+        <label for="custom-email-input" class="block text-xs font-medium text-gold-400" data-bn="আপনার ইমেইল ঠিকানা (প্রয়োজনে পরিবর্তন করে সেভ করুন):" data-en="Your Email Address (Edit & save if needed):">
+          আপনার ইমেইল ঠিকানা (প্রয়োজনে পরিবর্তন করে সেভ করুন):
+        </label>
+        <div class="flex gap-2">
+          <input id="custom-email-input" type="email" value="arman.hossain@example.com" class="w-full px-3 py-2 rounded-lg bg-navy-800 border border-navy-600 text-white text-sm focus:outline-none focus:border-gold-500" />
+          <button onclick="saveCustomEmail()" class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs shrink-0 transition" data-bn="সেভ" data-en="Save">
+            সেভ
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Mailto & Copy Buttons -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <a id="modal-mailto-btn" href="mailto:arman.hossain@example.com" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-bn="ইমেইল অ্যাপ খুলুন" data-en="Open Mail App">ইমেইল অ্যাপ খুলুন</span>
+        </a>
+        <button onclick="copyEmailAddress()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-white font-semibold text-sm transition">
+          <i data-lucide="copy" class="w-4 h-4 text-gold-400"></i>
+          <span data-bn="ইমেইল কপি করুন" data-en="Copy Email">ইমেইল কপি করুন</span>
+        </button>
+      </div>
+
+      <!-- Quick Message Composer (Opens pre-filled email) -->
+      <form onsubmit="sendQuickMail(event)" class="space-y-3 pt-2 border-t border-navy-700">
+        <div class="text-xs font-semibold text-slate-300" data-bn="সরাসরি বার্তা পাঠান:" data-en="Compose Quick Message:">সরাসরি বার্তা পাঠান:</div>
+        <input id="msg-subject" type="text" required placeholder="বিষয় / Subject" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm focus:outline-none focus:border-gold-500" />
+        <textarea id="msg-body" rows="3" required placeholder="আপনার বার্তা লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm focus:outline-none focus:border-gold-500"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-700 hover:bg-navy-600 border border-gold-500/40 text-gold-300 font-semibold text-sm transition">
+          <span data-bn="বার্তাসহ ইমেইল পাঠান →" data-en="Send with Email Client →">বার্তাসহ ইমেইল পাঠান →</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. FULL CV MODAL -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-navy-850 border border-navy-700 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Top Controls -->
+      <div class="no-print flex items-center justify-between px-5 py-3.5 bg-navy-900 border-b border-navy-700">
+        <div class="flex items-center gap-2 text-gold-400 font-bold">
+          <i data-lucide="file-text" class="w-5 h-5"></i>
+          <span data-bn="জীবনবৃত্তান্ত (Curriculum Vitae)" data-en="Curriculum Vitae (CV)">জীবনবৃত্তান্ত (Curriculum Vitae)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span data-bn="প্রিন্ট / PDF" data-en="Print / PDF">প্রিন্ট / PDF</span>
+          </button>
+          <button onclick="closeModal('cv-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-navy-700 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable CV Body -->
+      <div id="cv-printable-area" class="p-5 sm:p-8 space-y-6 max-h-[78vh] overflow-y-auto text-slate-200">
+        <!-- CV Header -->
+        <div class="border-b border-navy-700 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-white">আরমান হোসাইন (Arman Hossain)</h2>
+            <p class="text-gold-400 font-semibold text-sm sm:text-base">ইসলামিক রিসার্চার • আরবি ভাষা ও সাহিত্য বিশেষজ্ঞ</p>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-300 space-y-1 sm:text-right">
+            <div>📍 বনশ্রী, রামপুরা, ঢাকা-১২১৯</div>
+            <div>✉️ <span id="cv-email-display">arman.hossain@example.com</span></div>
+          </div>
+        </div>
+
+        <!-- Career Objective -->
+        <div class="space-y-1.5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">গবেষণা ও পেশাগত লক্ষ্য</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            ইসলামিক স্টাডিজ, হাদিস শাস্ত্র ও ধ্রুপদী আরবি ভাষাতত্ত্বে অর্জিত উচ্চতর জ্ঞানকে কাজে লাগিয়ে মৌলিক ইসলামী গবেষণা, মানসম্মত শিক্ষাদান এবং একাডেমিক অনুবাদ কার্যক্রমে অবদান রাখা।
+          </p>
+        </div>
+
+        <!-- Academic Credentials Table -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">শিক্ষাগত যোগ্যতা</h3>
+          <div class="space-y-2 text-sm">
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">মাস্টার অব আর্টস (এম.এ.) — ইসলামিক স্টাডিজ</div>
+                <div class="text-slate-400 text-xs">চট্টগ্রাম বিশ্ববিদ্যালয় (২০২১)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">CGPA: 3.57 / 4.00</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">কামিল (আল-হাদিস)</div>
+                <div class="text-slate-400 text-xs">ইসলামী আরবি বিশ্ববিদ্যালয় (২০২১)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">GPA: 4.25 / 5.00</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">ব্যাচেলর অব আর্টস (বি.এ. অনার্স) — ইসলামিক স্টাডিজ</div>
+                <div class="text-slate-400 text-xs">চট্টগ্রাম বিশ্ববিদ্যালয় (২০২০)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">CGPA: 3.38 / 4.00</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">ফাজিল (স্নাতক সমমান)</div>
+                <div class="text-slate-400 text-xs">ইসলামী আরবি বিশ্ববিদ্যালয় (২০১৯)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">GPA: 3.83 / 5.00</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">সার্টিফিকেট কোর্স ইন আরবি ল্যাঙ্গুয়েজ</div>
+                <div class="text-slate-400 text-xs">আধুনিক ভাষা ইনস্টিটিউট, চট্টগ্রাম বিশ্ববিদ্যালয় (২০১৯)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">First Class</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-navy-900/80 border border-navy-700/80 flex justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">আলিম ও দাখিল</div>
+                <div class="text-slate-400 text-xs">বাংলাদেশ মাদরাসা শিক্ষা বোর্ড (২০১৬ ও ২০১৪)</div>
+              </div>
+              <div class="text-gold-400 font-semibold shrink-0">GPA: 4.93 ও 5.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Skills -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">বিশেষ দক্ষতা ও গবেষণার ক্ষেত্র</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200">ইসলামিক রিসার্চ ও প্রবন্ধ রচনা</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200">উলূমুল হাদিস ও ফিকহ</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200">ধ্রুপদী আরবি ব্যাকরণ (নাহু-সরফ)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200">আরবি-বাংলা-ইংরেজি অনুবাদ</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200">শিক্ষাদান ও মেন্টরশিপ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUICK SEARCH MODAL -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-navy-850 border border-navy-700 p-4 shadow-2xl space-y-3">
+      <div class="flex items-center gap-2 border-b border-navy-700 pb-2.5">
+        <i data-lucide="search" class="w-4 h-4 text-gold-400"></i>
+        <input id="quick-search-input" type="text" oninput="filterQuickLinks(this.value)" placeholder="সেকশন খুঁজুন (যেমন: শিক্ষা, সিভি, ইমেইল)..." class="w-full bg-transparent text-white text-sm focus:outline-none" />
+        <button onclick="closeModal('search-modal')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="quick-search-results" class="space-y-1 text-sm">
+        <a href="#about" onclick="closeModal('search-modal')" class="block px-3 py-2 rounded-xl hover:bg-navy-800 text-slate-200">📌 আমার সম্পর্কে ও গবেষণার ক্ষেত্র</a>
+        <a href="#education" onclick="closeModal('search-modal')" class="block px-3 py-2 rounded-xl hover:bg-navy-800 text-slate-200">🎓 শিক্ষাগত যোগ্যতা (এম.এ. ও কামিল)</a>
+        <button onclick="closeModal('search-modal'); openCvModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-navy-800 text-slate-200">📄 পূর্ণাঙ্গ সিভি (Curriculum Vitae)</button>
+        <button onclick="closeModal('search-modal'); openContactModal();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-navy-800 text-slate-200">✉️ ইমেইল ও যোগাযোগ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. VERIFICATION BADGE MODAL -->
+  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-navy-850 border border-gold-500/40 p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+        <i data-lucide="shield-check" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white" data-bn="ভেরিফায়েড একাডেমিক প্রোফাইল" data-en="Verified Academic Profile">ভেরিফায়েড একাডেমিক প্রোফাইল</h3>
+      <p class="text-sm text-slate-300 leading-relaxed" data-bn="আরমান হোসাইন — ইসলামিক রিসার্চার। চট্টগ্রাম বিশ্ববিদ্যালয় (এম.এ., ইসলামিক স্টাডিজ) এবং ইসলামী আরবি বিশ্ববিদ্যালয় (কামিল, হাদিস) থেকে প্রাপ্ত একাডেমিক তথ্যের ভিত্তিতে প্রস্তুতকৃত অফিশিয়াল পোর্টফোলিও।" data-en="Arman Hossain — Islamic Researcher. Official portfolio verified with academic credentials from the University of Chittagong (M.A.) and Islamic Arabic University (Kamil).">
+        আরমান হোসাইন — ইসলামিক রিসার্চার। চট্টগ্রাম বিশ্ববিদ্যালয় (এম.এ., ইসলামিক স্টাডিজ) এবং ইসলামী আরবি বিশ্ববিদ্যালয় (কামিল, হাদিস) থেকে প্রাপ্ত একাডেমিক তথ্যের ভিত্তিতে প্রস্তুতকৃত অফিশিয়াল পোর্টফোলিও।
+      </p>
+      <button onclick="closeModal('verify-modal')" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition" data-bn="ঠিক আছে" data-en="Got it">
+        ঠিক আছে
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // State Management
+    let currentLang = 'bn';
+    let isDark = true;
+    let userEmail = localStorage.getItem('arman_portfolio_email') || 'arman.hossain@example.com';
+
+    // Load saved state on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      updateEmailDisplays(userEmail);
+      const savedPhoto = localStorage.getItem('arman_portfolio_photo');
+      if (savedPhoto) {
+        showUploadedPhoto(savedPhoto);
+      }
+    });
+
+    // Update all email links across the page
+    function updateEmailDisplays(email) {
+      userEmail = email.trim() || 'arman.hossain@example.com';
+      localStorage.setItem('arman_portfolio_email', userEmail);
+
+      const mailtoHref = `mailto:${userEmail}`;
+      document.getElementById('hero-direct-mailto').href = mailtoHref;
+      document.getElementById('hero-email-text').textContent = userEmail;
+      document.getElementById('section-mailto-link').href = mailtoHref;
+      document.getElementById('section-mailto-link').textContent = userEmail;
+      document.getElementById('send-email-cta').href = mailtoHref;
+      document.getElementById('modal-mailto-btn').href = mailtoHref;
+      document.getElementById('custom-email-input').value = userEmail;
+      document.getElementById('cv-email-display').textContent = userEmail;
+    }
+
+    function saveCustomEmail() {
+      const inputVal = document.getElementById('custom-email-input').value;
+      if (inputVal && inputVal.includes('@')) {
+        updateEmailDisplays(inputVal);
+        showToast(currentLang === 'bn' ? 'ইমেইল ঠিকানা আপডেট হয়েছে!' : 'Email address updated!');
+      } else {
+        showToast(currentLang === 'bn' ? 'সঠিক ইমেইল লিখুন' : 'Please enter a valid email');
+      }
+    }
+
+    // Copy email using fallback execCommand for iframe compatibility
+    function copyEmailAddress() {
+      const tempInput = document.createElement('input');
+      tempInput.value = userEmail;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(currentLang === 'bn' ? `কপি হয়েছে: ${userEmail}` : `Copied: ${userEmail}`);
+    }
+
+    // Send Quick Mail via mailto
+    function sendQuickMail(e) {
+      e.preventDefault();
+      const subject = encodeURIComponent(document.getElementById('msg-subject').value);
+      const body = encodeURIComponent(document.getElementById('msg-body').value);
+      window.location.href = `mailto:${userEmail}?subject=${subject}&body=${body}`;
+    }
+
+    // Toggle Bengali / English Language
+    function toggleLanguage() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      document.getElementById('lang-label').textContent = currentLang === 'bn' ? 'বাংলা' : 'English';
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      showToast(currentLang === 'bn' ? 'ভাষা: বাংলা' : 'Language: English');
+    }
+
+    // Toggle Dark Navy & Warm Ivory Light Mode
+    function toggleTheme() {
+      isDark = !isDark;
+      const body = document.body;
+      const navbar = document.getElementById('navbar');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        body.classList.remove('bg-[#f8f6f0]', 'text-slate-800', 'light-dot-pattern');
+        body.classList.add('bg-[#0b1724]', 'text-slate-200', 'bg-dot-pattern');
+        navbar.classList.remove('bg-[#f8f6f0]/90', 'border-amber-200/80');
+        navbar.classList.add('bg-[#0b1724]/90', 'border-[#1e334a]');
+        themeIcon.setAttribute('data-lucide', 'sun');
+        
+        document.querySelectorAll('h1, h2, h3, .text-white').forEach(el => {
+          if (!el.closest('.bg-navy-850') && !el.closest('.bg-navy-900')) {
+            el.classList.remove('text-navy-950');
+            el.classList.add('text-white');
+          }
+        });
+        document.querySelectorAll('.info-card').forEach(card => {
+          card.classList.remove('bg-white', 'border-amber-200/80', 'shadow-sm');
+          card.classList.add('bg-navy-800/80', 'border-navy-700/80');
+        });
+      } else {
+        document.documentElement.classList.remove('dark');
+        body.classList.remove('bg-[#0b1724]', 'text-slate-200', 'bg-dot-pattern');
+        body.classList.add('bg-[#f8f6f0]', 'text-slate-800', 'light-dot-pattern');
+        navbar.classList.remove('bg-[#0b1724]/90', 'border-[#1e334a]');
+        navbar.classList.add('bg-[#f8f6f0]/90', 'border-amber-200/80');
+        themeIcon.setAttribute('data-lucide', 'moon');
+
+        document.querySelectorAll('h1, h2, h3, .text-white').forEach(el => {
+          if (!el.closest('.bg-navy-850') && !el.closest('.bg-navy-900') && !el.closest('#lang-toggle-btn')) {
+            el.classList.remove('text-white');
+            el.classList.add('text-navy-950');
+          }
+        });
+        document.querySelectorAll('.info-card').forEach(card => {
+          card.classList.remove('bg-navy-800/80', 'border-navy-700/80');
+          card.classList.add('bg-white', 'border-amber-200/80', 'shadow-sm');
+        });
+      }
+      lucide.createIcons();
+    }
+
+    // Handle Profile Photo Upload
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        try {
+          localStorage.setItem('arman_portfolio_photo', dataUrl);
+        } catch (err) {
+          // Ignore storage quota errors for very large images
+        }
+        showUploadedPhoto(dataUrl);
+        showToast(currentLang === 'bn' ? 'প্রোফাইল ছবি আপডেট হয়েছে!' : 'Profile photo updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showUploadedPhoto(src) {
+      const img = document.getElementById('uploaded-profile-img');
+      const placeholder = document.getElementById('default-photo-placeholder');
+      img.src = src;
+      img.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+    }
+
+    // Modal Helpers
+    function openContactModal() {
+      openModal('contact-modal');
+    }
+    function openCvModal() {
+      openModal('cv-modal');
+    }
+    function openSearchModal() {
+      openModal('search-modal');
+      setTimeout(() => document.getElementById('quick-search-input').focus(), 100);
+    }
+    function openVerifyModal() {
+      openModal('verify-modal');
+    }
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Close modal when clicking outside backdrop
+    window.addEventListener('click', (e) => {
+      ['contact-modal', 'cv-modal', 'search-modal', 'verify-modal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    // Quick Search Filter
+    function filterQuickLinks(query) {
+      const q = query.toLowerCase();
+      const items = document.querySelectorAll('#quick-search-results > *');
+      items.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    }
+
+    // Toast Feedback
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
+```
